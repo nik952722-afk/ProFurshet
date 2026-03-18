@@ -1,0 +1,515 @@
+index.html <!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profurshet — Кейтеринг для бизнеса и частных лиц</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --brand-green: #0a4d34; /* Глубокий зеленый с визитки */
+            --brand-light: #f3fdf9;
+        }
+
+
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        
+        .bg-brand-green { background-color: var(--brand-green); }
+        .text-brand-green { color: var(--brand-green); }
+        .border-brand-green { border-color: var(--brand-green); }
+
+
+        .glass-card { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        
+        .image-placeholder { 
+            background: #e5e7eb; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            position: relative; 
+            overflow: hidden; 
+            min-height: 300px; 
+            border-radius: 20px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+
+        .loading-spinner { 
+            border: 4px solid rgba(10, 77, 52, 0.1); 
+            border-left-color: var(--brand-green); 
+            border-radius: 50%; 
+            width: 35px; 
+            height: 35px; 
+            animation: spin 1s linear infinite; 
+            display: none; 
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+
+        .btn-primary {
+            background-color: var(--brand-green);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(10, 77, 52, 0.2);
+            filter: brightness(1.2);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <!-- Логотип на основе визитки -->
+                    <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 10V90M30 40C30 30 70 30 70 40C70 50 30 50 30 60C30 70 70 70 70 60" stroke="#0a4d34" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M40 25L50 15L60 25" stroke="#0a4d34" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="text-2xl font-serif italic text-brand-green">Profurshet</span>
+                </div>
+                <div class="hidden lg:flex space-x-8 text-sm font-semibold uppercase tracking-wider">
+                    <a href="#about" class="hover:text-emerald-700 transition">О нас</a>
+                    <a href="#pricing" class="hover:text-emerald-700 transition">Тарифы</a>
+                    <a href="#why-us" class="hover:text-emerald-700 transition">Преимущества</a>
+                    <a href="#contacts" class="hover:text-emerald-700 transition">Контакты</a>
+                </div>
+                <a href="#order" class="btn-primary px-6 py-2.5 rounded-full text-sm font-bold uppercase tracking-tighter">Заказать фуршет</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <header class="relative pt-32 pb-20 lg:pt-56 lg:pb-40 overflow-hidden bg-brand-green text-white">
+        <!-- Декоративный элемент с визитки -->
+        <div class="absolute top-0 right-0 opacity-10 pointer-events-none">
+            <svg width="600" height="600" viewBox="0 0 100 100" fill="white"><path d="M50 10V90M30 40C30 30 70 30 70 40C70 50 30 50 30 60C30 70 70 70 70 60"/></svg>
+        </div>
+
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h1 class="text-5xl lg:text-7xl font-serif mb-8 leading-tight">
+                        Эстетика вкуса <br><span class="italic font-light opacity-90 text-emerald-200">для вашего бизнеса</span>
+                    </h1>
+                    <p class="text-xl text-emerald-50/80 mb-10 max-w-xl leading-relaxed">
+                        Организуем безупречные фуршеты на выставках, презентациях и тимбилдингах. Берем на себя все заботы, включая полный пакет документов для вашей бухгалтерии.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-5">
+                        <a href="#order" class="px-10 py-5 bg-white text-brand-green rounded-2xl text-lg font-bold text-center hover:bg-emerald-50 transition shadow-2xl">Обсудить мероприятие</a>
+                        <div class="flex items-center gap-3 text-emerald-200 font-medium">
+                            <i class="fas fa-file-contract"></i> Договор и документы
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div id="hero-img-container" class="image-placeholder bg-emerald-900/50 border border-emerald-700/30">
+                        <div class="text-center p-6" id="hero-img-content">
+                             <button onclick="generateAIImage('Premium catering buffet with luxury appetizers, dark green theme, moody lighting, professional photography', 'hero-img-container')" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-xl backdrop-blur-sm transition border border-white/20">
+                                <i class="fas fa-magic mr-2"></i> Визуализировать фуршет
+                             </button>
+                        </div>
+                        <div class="loading-spinner" id="hero-loader"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="image-placeholder h-[500px]" id="about-img">
+                         <button onclick="generateAIImage('Young professional catering team setting up a modern buffet in a bright office, friendly atmosphere', 'about-img')" class="bg-black/50 text-white px-4 py-2 rounded-lg">Показать нашу команду</button>
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <span class="text-brand-green font-bold tracking-widest uppercase text-sm">О компании</span>
+                    <h2 class="text-4xl font-serif mt-4 mb-8">Молодые, дерзкие и <br>чертовски ответственные</h2>
+                    <div class="space-y-6 text-gray-600 text-lg leading-relaxed">
+                        <p>Мы на рынке более 3-х лет. За это время мы поняли главное: клиенту нужна не просто еда, а <strong>решение задачи</strong> без лишних звонков и согласований.</p>
+                        <p>Мы работаем быстро. Никаких затяжных бюрократических процедур — мы лояльны, мобильны и принимаем решения здесь и сейчас. Наша цель — предугадать ваш запрос еще до того, как вы его озвучите.</p>
+                        <div class="grid grid-cols-2 gap-6 pt-6">
+                            <div class="border-l-4 border-brand-green pl-4">
+                                <div class="text-3xl font-bold text-brand-green">3+</div>
+                                <div class="text-sm uppercase font-semibold">года на рынке</div>
+                            </div>
+                            <div class="border-l-4 border-brand-green pl-4">
+                                <div class="text-3xl font-bold text-brand-green">100+</div>
+                                <div class="text-sm uppercase font-semibold">мероприятий</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Why Us Section -->
+    <section id="why-us" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-serif mb-6">Почему выбирают Profurshet?</h2>
+                <p class="text-gray-500">Нас любят за открытость и человеческий подход к каждому проекту.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-emerald-50 text-brand-green rounded-2xl flex items-center justify-center mb-6 text-2xl group-hover:bg-brand-green group-hover:text-white transition-colors">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Скорость реакции</h3>
+                    <p class="text-gray-600">Готовое предложение в течение часа. Мы ценим ваше время и не заставляем ждать ответа днями.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-emerald-50 text-brand-green rounded-2xl flex items-center justify-center mb-6 text-2xl group-hover:bg-brand-green group-hover:text-white transition-colors">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Лояльность</h3>
+                    <p class="text-gray-600">Гибкие условия оплаты и готовность внести изменения в меню даже за день до события.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all group">
+                    <div class="w-14 h-14 bg-emerald-50 text-brand-green rounded-2xl flex items-center justify-center mb-6 text-2xl group-hover:bg-brand-green group-hover:text-white transition-colors">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Мобильность</h3>
+                    <p class="text-gray-600">Мы легки на подъем. Фуршет в офисе через 24 часа? Для нас это штатная ситуация.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- How It Works -->
+    <section id="how" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif mb-4">Как это работает</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="text-5xl font-serif text-emerald-100 mb-4 italic">01</div>
+                    <h3 class="text-xl font-bold mb-3">Подбор меню</h3>
+                    <p class="text-gray-600">Адаптируем состав под ваш формат: от кофе-брейка до гала-ужина.</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-serif text-emerald-100 mb-4 italic">02</div>
+                    <h3 class="text-xl font-bold mb-3">Договор</h3>
+                    <p class="text-gray-600">Готовим договор, счет и спецификацию. Работаем официально по безналу.</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-serif text-emerald-100 mb-4 italic">03</div>
+                    <h3 class="text-xl font-bold mb-3">Реализация</h3>
+                    <p class="text-gray-600">Приезжаем, накрываем и обслуживаем. Вы наслаждаетесь результатом.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Services Context -->
+    <section class="py-20 bg-brand-green text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="space-y-8">
+                    <h2 class="text-4xl font-serif leading-tight">Никакой головной боли с документами</h2>
+                    <p class="text-emerald-100 text-lg">Мы знаем, что нужно вашей бухгалтерии. Оригиналы всех документов предоставляются в день мероприятия.</p>
+                    <div class="flex items-center gap-4 bg-white/10 p-6 rounded-2xl border border-white/10">
+                        <div class="text-3xl text-emerald-300"><i class="fas fa-check-double"></i></div>
+                        <div>
+                            <div class="font-bold">Все закрывающие документы</div>
+                            <div class="text-sm opacity-70">Отчетность без задержек и лишних вопросов</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-placeholder bg-emerald-800" id="docs-img">
+                     <button onclick="generateAIImage('Minimalist office desk with high-end catering brochures and a signed contract, business elegance', 'docs-img')" class="bg-white/10 px-4 py-2 rounded-lg">Сгенерировать фото сервиса</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Pricing (3 attractive cards) -->
+    <section id="pricing" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif mb-4 text-brand-green">Тарифы Profurshet</h2>
+                <p class="text-gray-500">Выберите подходящий формат вашего события</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-[2rem] p-10 shadow-sm hover:shadow-2xl transition border border-gray-100">
+                    <h4 class="text-sm font-bold uppercase text-gray-400 mb-4 tracking-widest">Тариф</h4>
+                    <h3 class="text-2xl font-bold mb-6">Стандарт (кофе-брейк)</h3>
+                    <div class="text-4xl font-serif text-brand-green mb-8">900₽ <span class="text-base font-sans text-gray-400">/ чел</span></div>
+                    <ul class="space-y-4 mb-10 text-gray-600">
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> 3-4 вида закусок</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> Кофе, чай, вода</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> 1 Менеджер проекта</li>
+                        <li class="opacity-30 line-through"><i class="fas fa-times mr-2"></i> Бармен на площадке</li>
+                    </ul>
+                    <a href="#order" class="block text-center py-4 border-2 border-brand-green text-brand-green font-bold rounded-2xl hover:bg-brand-green hover:text-white transition">Выбрать</a>
+                </div>
+
+
+                <!-- Card 2 (Featured) -->
+                <div class="bg-brand-green rounded-[2rem] p-10 shadow-2xl transform lg:-translate-y-4 text-white">
+                    <div class="inline-block px-4 py-1 bg-white/20 rounded-full text-xs font-bold uppercase mb-4">Популярный выбор</div>
+                    <h3 class="text-2xl font-bold mb-6">Бизнес (фуршет)</h3>
+                    <div class="text-4xl font-serif text-emerald-200 mb-8">1 800₽ <span class="text-base font-sans text-white/50">/ чел</span></div>
+                    <ul class="space-y-4 mb-10 text-emerald-50/80">
+                        <li><i class="fas fa-check text-emerald-300 mr-2"></i> 8-10 видов закусок</li>
+                        <li><i class="fas fa-check text-emerald-300 mr-2"></i> Кофе, чай, соки, морсы, вода</li>
+                        <li><i class="fas fa-check text-emerald-300 mr-2"></i> сервис по запросу</li>
+                        <li><i class="fas fa-check text-emerald-300 mr-2"></i> стилизованная сервировка</li>
+                    </ul>
+                    <a href="#order" class="block text-center py-4 bg-white text-brand-green font-bold rounded-2xl hover:bg-emerald-50 transition">Выбрать</a>
+                </div>
+
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-[2rem] p-10 shadow-sm hover:shadow-2xl transition border border-gray-100">
+                    <h4 class="text-sm font-bold uppercase text-gray-400 mb-4 tracking-widest">Тариф</h4>
+                    <h3 class="text-2xl font-bold mb-6">Премиум (Банкет)</h3>
+                    <div class="text-4xl font-serif text-brand-green mb-8">3 500₽ <span class="text-base font-sans text-gray-400">/ чел</span></div>
+                    <ul class="space-y-4 mb-10 text-gray-600">
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> 15+ видов деликатесов</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> Полный бар</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> <strong>Бармен</strong> и команда сервиса</li>
+                        <li><i class="fas fa-check text-emerald-500 mr-2"></i> Индивидуальный декор</li>
+                    </ul>
+                    <a href="#order" class="block text-center py-4 border-2 border-brand-green text-brand-green font-bold rounded-2xl hover:bg-brand-green hover:text-white transition">Выбрать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-16">Нам доверяют лучшие</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 bg-gray-50 rounded-[2rem] relative">
+                    <div class="text-brand-green opacity-20 absolute top-4 right-8 text-6xl font-serif">“</div>
+                    <p class="text-gray-600 italic mb-8 relative z-10">«Profurshet — это когда не нужно объяснять дважды. Ребята схватывают на лету и делают все без заминок.»</p>
+                    <div class="font-bold text-brand-green">Игорь Озеров</div>
+                    <div class="text-xs uppercase text-gray-400 font-bold tracking-tighter">ТехноЛаб Инвест</div>
+                </div>
+                <div class="p-8 bg-brand-green text-white rounded-[2rem] relative">
+                    <div class="text-white opacity-20 absolute top-4 right-8 text-6xl font-serif">“</div>
+                    <p class="text-emerald-50 italic mb-8 relative z-10">«Удивительная мобильность! Понадобился фуршет на выставку буквально за сутки — Profurshet не подвели.»</p>
+                    <div class="font-bold">Марина Сергеева</div>
+                    <div class="text-xs uppercase text-emerald-300 font-bold tracking-tighter">Global IT</div>
+                </div>
+                <div class="p-8 bg-gray-50 rounded-[2rem] relative">
+                    <div class="text-brand-green opacity-20 absolute top-4 right-8 text-6xl font-serif">“</div>
+                    <p class="text-gray-600 italic mb-8 relative z-10">«Отчетность идеальная. Бухгалтерия счастлива, мы сыты и довольны. Рекомендуем для корпоративных ивентов.»</p>
+                    <div class="font-bold text-brand-green">Алексей Кузнецов</div>
+                    <div class="text-xs uppercase text-gray-400 font-bold tracking-tighter">Event-агентство "Стиль"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif mb-4">Контакты</h2>
+                <p class="text-gray-500">Мы всегда на связи и готовы ответить на ваши вопросы</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Адрес -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
+                    <div class="w-12 h-12 bg-emerald-50 text-brand-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-map-marker-alt text-xl"></i>
+                    </div>
+                    <h4 class="font-bold mb-2 uppercase text-xs tracking-widest text-gray-400">Наш адрес</h4>
+                    <p class="text-gray-700">Г. Москва, <br>ул. Примерная, д. 1</p>
+                </div>
+                <!-- Телефон -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
+                    <div class="w-12 h-12 bg-emerald-50 text-brand-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-phone-alt text-xl"></i>
+                    </div>
+                    <h4 class="font-bold mb-2 uppercase text-xs tracking-widest text-gray-400">Телефон</h4>
+                    <p class="text-gray-700 font-bold">+7 (000) 000-00-00</p>
+                </div>
+                <!-- Email -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
+                    <div class="w-12 h-12 bg-emerald-50 text-brand-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </div>
+                    <h4 class="font-bold mb-2 uppercase text-xs tracking-widest text-gray-400">Почта</h4>
+                    <p class="text-gray-700">info@profurshet.ru</p>
+                </div>
+                <!-- Режим работы -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm text-center">
+                    <div class="w-12 h-12 bg-emerald-50 text-brand-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-clock text-xl"></i>
+                    </div>
+                    <h4 class="font-bold mb-2 uppercase text-xs tracking-widest text-gray-400">Режим работы</h4>
+                    <p class="text-gray-700">Пн-Вс: 09:00 — 21:00 <br>Прием заявок круглосуточно</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Order Form Section -->
+    <section id="order" class="py-24 bg-brand-green">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-white text-gray-900 rounded-[3rem] p-8 md:p-16 shadow-2xl">
+                <h2 class="text-4xl font-serif mb-4 text-center">Начнем сотрудничество?</h2>
+                <p class="text-center text-gray-500 mb-12">Оставьте данные, и мы подготовим смету за 60 минут</p>
+                
+                <form id="cateringForm" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400">Название компании / Имя</label>
+                        <input type="text" id="company" required class="w-full px-0 py-3 border-b-2 border-gray-100 focus:border-brand-green outline-none transition-colors text-lg">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400">Формат события</label>
+                        <select id="eventType" class="w-full px-0 py-3 border-b-2 border-gray-100 focus:border-brand-green outline-none transition-colors text-lg bg-transparent">
+                            <optgroup label="Бизнес">
+                                <option>Кофе-брейк</option>
+                                <option>Фуршет на выставку</option>
+                                <option>Фуршет в офис</option>
+                                <option>Презентация</option>
+                            </optgroup>
+                            <optgroup label="Праздники">
+                                <option>Корпоративный праздник</option>
+                                <option>Частная вечеринка</option>
+                                <option>Тимбилдинг</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400">Контактное лицо</label>
+                        <input type="text" id="name" required class="w-full px-0 py-3 border-b-2 border-gray-100 focus:border-brand-green outline-none transition-colors text-lg">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400">Телефон / Мессенджер</label>
+                        <input type="tel" id="contact" required class="w-full px-0 py-3 border-b-2 border-gray-100 focus:border-brand-green outline-none transition-colors text-lg" placeholder="+7 (___) ___-__-__">
+                    </div>
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-400">Комментарии или пожелания</label>
+                        <textarea id="notes" class="w-full px-0 py-3 border-b-2 border-gray-100 focus:border-brand-green outline-none transition-colors text-lg resize-none" rows="2"></textarea>
+                    </div>
+                    <div class="md:col-span-2 pt-6">
+                        <button type="submit" class="w-full btn-primary py-5 rounded-2xl text-xl font-bold">Рассчитать стоимость</button>
+                    </div>
+                </form>
+                <div id="formStatus" class="mt-6 text-center hidden font-bold text-brand-green">
+                    <i class="fas fa-paper-plane mr-2"></i> Заявка ушла! Скоро свяжемся.
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Email Catch -->
+    <section class="py-16 bg-brand-green/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="font-serif text-2xl mb-6">Получите пример меню «Фуршет в офис» (PDF)</h3>
+            <div class="max-w-md mx-auto flex gap-0 rounded-2xl overflow-hidden shadow-lg border border-brand-green/20">
+                <input type="email" placeholder="Ваш email" class="flex-1 px-6 py-4 outline-none">
+                <button class="bg-brand-green text-white px-8 py-4 font-bold hover:brightness-110 transition">Получить</button>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="py-12 bg-white border-t border-gray-100 text-center">
+        <div class="flex items-center justify-center gap-2 mb-6">
+             <svg width="30" height="30" viewBox="0 0 100 100" fill="none"><path d="M50 10V90M30 40C30 30 70 30 70 40C70 50 30 50 30 60C30 70 70 70 70 60" stroke="#0a4d34" stroke-width="8"/></svg>
+             <span class="text-xl font-serif italic text-brand-green">Profurshet</span>
+        </div>
+        
+        <!-- Social Media Icons -->
+        <div class="flex justify-center gap-6 mb-8 text-2xl">
+            <a href="https://instagram.com/ВАШ_АККАУНТ" target="_blank" class="text-brand-green hover:opacity-70 transition" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://t.me/ВАШ_АККАУНТ" target="_blank" class="text-brand-green hover:opacity-70 transition" title="Telegram">
+                <i class="fab fa-telegram"></i>
+            </a>
+            <a href="https://wa.me/79000000000" target="_blank" class="text-brand-green hover:opacity-70 transition" title="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+
+
+        <p class="text-gray-400 text-sm tracking-widest uppercase">&copy; 2024 Profurshet. Идеальная отчетность. Никакой бюрократии.</p>
+    </footer>
+
+
+    <script>
+        const apiKey = ""; 
+
+
+        async function generateAIImage(prompt, containerId) {
+            const container = document.getElementById(containerId);
+            const loader = container.querySelector('.loading-spinner') || document.createElement('div');
+            
+            if (!container.querySelector('.loading-spinner')) {
+                loader.className = 'loading-spinner block mx-auto my-auto';
+                container.appendChild(loader);
+            } else {
+                loader.style.display = 'block';
+            }
+
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        instances: { prompt: prompt },
+                        parameters: { sampleCount: 1 }
+                    })
+                });
+
+
+                if (!response.ok) throw new Error('Generation Error');
+                const result = await response.json();
+                const imageUrl = `data:image/png;base64,${result.predictions[0].bytesBase64Encoded}`;
+                
+                container.style.backgroundImage = `url(${imageUrl})`;
+                container.style.backgroundSize = 'cover';
+                container.style.backgroundPosition = 'center';
+                container.innerHTML = ''; 
+            } catch (error) {
+                console.error('Failed', error);
+                loader.style.display = 'none';
+            }
+        }
+
+
+        document.getElementById('cateringForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const message = `Profurshet: Новая заявка от ${document.getElementById('company').value}. Мероприятие: ${document.getElementById('eventType').value}. Телефон: ${document.getElementById('contact').value}`;
+            
+            console.log("Сообщение для мессенджера:", message);
+            document.getElementById('formStatus').classList.remove('hidden');
+            this.reset();
+            
+            setTimeout(() => {
